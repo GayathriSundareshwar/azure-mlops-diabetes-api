@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: diabetes-api-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: diabetes-api
+
+  template:
+    metadata:
+      labels:
+        app: diabetes-api
+
+    spec:
+      containers:
+      - name: diabetes-api
+
+        image: gayuacrml.azurecr.io/diabetes-api:v1
+
+        ports:
+        - containerPort: 8000
+
+---
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: diabetes-api-service
+
+spec:
+  type: LoadBalancer
+
+  selector:
+    app: diabetes-api
+
+  ports:
+  - port: 80
+    targetPort: 8000
